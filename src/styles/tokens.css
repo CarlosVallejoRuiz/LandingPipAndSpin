@@ -1,0 +1,73 @@
+/*
+ * La paleta del juego (CasinoPalette.cs) y sus significados, los mismos que en la mesa:
+ * cian = Fichas, carmín = Mult y crupieres, latón = dinero, rondas, premios y acciones.
+ */
+
+@font-face {
+  font-family: 'Backroom';
+  src: url('../assets/fonts/backroom.woff') format('woff');
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b0910;
+  --ink-soft: #18131f;
+  --smoke: #221b2c;
+  --smoke-light: #3a3046;
+
+  --felt-deep: #061510;
+  --felt-dark: #0b231a;
+  --felt: #113126;
+  --felt-light: #1a4334;
+
+  --wood-dark: #2a120b;
+  --wood: #4a2214;
+  --wood-light: #73391f;
+
+  --brass-dark: #5e4114;
+  --brass: #a47a2c;
+  --brass-light: #e0b55a;
+
+  --cyan-dark: #0e5661;
+  --cyan: #2fc9d6;
+  --cyan-light: #a8f5f8;
+
+  --crimson-dark: #560714;
+  --crimson: #b3142e;
+  --crimson-light: #f2475d;
+
+  --violet-dark: #2a1240;
+  --violet: #5d2a87;
+
+  --bone-shade: #a6977a;
+  --bone: #e6dcc3;
+  --bone-light: #fff6df;
+
+  /* La fuente de la casa solo se usa a tamaños de 10 en 10: cada píxel de la fuente, 2, 3 o 4 píxeles de pantalla. */
+  --font-pixel: 'Backroom', 'Alegreya Variable', Georgia, serif;
+  --font-body: 'Alegreya Variable', Georgia, 'Times New Roman', serif;
+  --px-text-s: 20px;
+  --px-text-m: 20px;
+  --px-text-l: 30px;
+
+  /* Un píxel de arte en la interfaz (marcos, placas, rejillas). */
+  --px: 2px;
+
+  --wrap: 75rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section-space: clamp(4rem, 9vw, 7.5rem);
+
+  /* Trama de dos colores, como el tramado Bayer de los fondos del juego. */
+  --dither-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%231a4334'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%231a4334'/%3E%3C/svg%3E");
+  --dither-smoke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%23221b2c'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23221b2c'/%3E%3C/svg%3E");
+  --dither-ember: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%23560714'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23560714'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%23560714'/%3E%3C/svg%3E");
+  --dither-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='1' y='2' width='1' height='1' fill='%23c9bc9c'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23c9bc9c'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23d8cdb1'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%23d8cdb1'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 60em) {
+  :root {
+    --px: 3px;
+    --px-text-m: 30px;
+    --px-text-l: 40px;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "pip-and-spin-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page de Pip & Spin, el roguelike de dados y ruleta en pixel art de Tundra Games.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "font": "node scripts/font/build-font.mjs",
+    "font:extract": "node scripts/font/extract-glyphs.mjs",
+    "media": "sh scripts/media/prepare-media.sh",
+    "media:croupiers": "sh scripts/media/capture-croupiers.sh"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "opentype.js": "^2.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/alegreya": "^5.3.1"
+  }
+}

@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{attr:meta.title}}</title>
+    <meta name="description" content="{{attr:meta.description}}" data-i18n-attr="content:meta.description" />
+    <meta name="theme-color" content="#0B0910" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pip & Spin" />
+    <meta property="og:title" content="{{attr:meta.title}}" />
+    <meta property="og:description" content="{{attr:meta.description}}" />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">{{a11y.skip}}</a>
+
+    <header class="site-header" data-header>
+      <div class="site-header__inner">
+        <div
+          class="lang"
+          role="group"
+          aria-label="{{attr:lang.label}}"
+          data-i18n-attr="aria-label:lang.label"
+          data-language-picker
+        >
+          <button class="lang__flag" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">
+            <span class="lang__cloth" data-flag></span><span class="lang__code" aria-hidden="true">EN</span>
+          </button>
+          <button class="lang__flag" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">
+            <span class="lang__cloth" data-flag></span><span class="lang__code" aria-hidden="true">ES</span>
+          </button>
+          <button class="lang__flag" type="button" data-lang="it" lang="it" aria-label="Italiano" aria-pressed="false">
+            <span class="lang__cloth" data-flag></span><span class="lang__code" aria-hidden="true">IT</span>
+          </button>
+          <button class="lang__flag" type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">
+            <span class="lang__cloth" data-flag></span><span class="lang__code" aria-hidden="true">DE</span>
+          </button>
+          <button class="lang__flag" type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">
+            <span class="lang__cloth" data-flag></span><span class="lang__code" aria-hidden="true">FR</span>
+          </button>
+        </div>
+
+        <a class="site-header__brand" href="#top">Pip <span class="tone-brass">&amp;</span> <span class="tone-mult">Spin</span></a>
+
+        <nav class="site-header__nav" aria-label="{{attr:nav.label}}" data-i18n-attr="aria-label:nav.label">
+          <a href="#table" data-i18n="nav.table">{{nav.table}}</a>
+          <a href="#trailer" data-i18n="nav.trailer">{{nav.trailer}}</a>
+          <a href="#croupiers" data-i18n="nav.croupiers">{{nav.croupiers}}</a>
+          <a href="#bar" data-i18n="nav.bar">{{nav.bar}}</a>
+          <a class="site-header__cta" href="#pact" data-i18n="nav.pact">{{nav.pact}}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- La calle: la fachada del bar del menú del juego, con su lluvia, el logo vivo y la pizarra junto a la puerta. -->
+      <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+        <div class="hero__scene" data-hero-scene aria-hidden="true">
+          <canvas class="hero__rain" data-rain></canvas>
+          <div class="hero__flash" data-flash></div>
+        </div>
+
+        <div class="hero__sign">
+          <h1 class="hero__title" id="hero-title" data-title-sign>
+            <img
+              class="pixel hero__logo"
+              src="/src/assets/media/sprites/title_sign.png"
+              width="146"
+              height="98"
+              alt="{{attr:hero.logoAlt}}"
+              data-i18n-attr="alt:hero.logoAlt"
+            />
+          </h1>
+          <p class="ribbon"><span class="ribbon__text" data-i18n="hero.ribbon">{{hero.ribbon}}</span></p>
+        </div>
+
+        <nav class="board" aria-label="{{attr:hero.menuLabel}}" data-i18n-attr="aria-label:hero.menuLabel" data-board>
+          <ul class="board__options" role="list">
+            <li><a class="board__option is-primary" href="#trailer" data-option="trailer" data-hint="hero.hint.trailer" data-i18n="hero.menu.trailer">{{hero.menu.trailer}}</a></li>
+            <li><a class="board__option" data-link="steam-option" role="link" aria-disabled="true" data-hint="hero.hint.steamSoon" data-i18n="hero.menu.steam">{{hero.menu.steam}}</a></li>
+            <li><a class="board__option" href="#table" data-hint="hero.hint.table" data-i18n="hero.menu.table">{{hero.menu.table}}</a></li>
+            <li><a class="board__option" href="#croupiers" data-hint="hero.hint.croupiers" data-i18n="hero.menu.croupiers">{{hero.menu.croupiers}}</a></li>
+            <li><a class="board__option" href="#bar" data-hint="hero.hint.bar" data-i18n="hero.menu.bar">{{hero.menu.bar}}</a></li>
+            <li><a class="board__option" href="#pact" data-hint="hero.hint.playtest" data-i18n="hero.menu.playtest">{{hero.menu.playtest}}</a></li>
+            <li>
+              <a class="board__option" href="https://discord.gg/wcUTYjm62" data-link="discord" target="_blank" rel="noopener" data-hint="hero.hint.discord" data-i18n="hero.menu.discord">{{hero.menu.discord}}</a>
+            </li>
+          </ul>
+          <p class="board__hint" data-board-hint data-i18n="hero.hint.default">{{hero.hint.default}}</p>
+        </nav>
+      </section>
+
+      <!-- La mesa: cómo va una mano. -->
+      <section class="felt" id="table" aria-labelledby="table-title">
+        <div class="felt__inner">
+          <div class="section-head section-head--split">
+            <div>
+              <h2 class="plate" id="table-title" data-i18n="table.title">{{table.title}}</h2>
+              <p class="lead" data-i18n="table.lead">{{table.lead}}</p>
+            </div>
+            <div class="scoreboard" role="img" aria-label="{{attr:board.label}}" data-i18n-attr="aria-label:board.label">
+              <div class="scoreboard__cell scoreboard__cell--chips">
+                <span class="scoreboard__label" data-i18n="board.chips">{{board.chips}}</span>
+                <span class="scoreboard__value">1785</span>
+              </div>
+              <span class="scoreboard__times" aria-hidden="true">×</span>
+              <div class="scoreboard__cell scoreboard__cell--mult">
+                <span class="scoreboard__label" data-i18n="board.mult">{{board.mult}}</span>
+                <span class="scoreboard__value">3</span>
+              </div>
+              <div class="scoreboard__hand">
+                <span class="scoreboard__label" data-i18n="board.hand">{{board.hand}}</span>
+                <span class="scoreboard__total">5355</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hand">
+            <figure class="annotated">
+              <div class="annotated__frame">
+                <img
+                  class="annotated__shot"
+                  src="/src/assets/media/frames/table.jpg"
+                  width="1152"
+                  height="648"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:table.shotAlt}}"
+                  data-i18n-attr="alt:table.shotAlt"
+                />
+                <span class="pin" style="--x: 61%; --y: 47%" aria-hidden="true">1</span>
+                <span class="pin" style="--x: 72%; --y: 80%" aria-hidden="true">2</span>
+                <span class="pin" style="--x: 22%; --y: 58%" aria-hidden="true">3</span>
+                <span class="pin" style="--x: 83%; --y: 17%" aria-hidden="true">4</span>
+              </div>
+            </figure>
+
+            <ol class="steps" aria-label="{{attr:table.stepsLabel}}" data-i18n-attr="aria-label:table.stepsLabel">
+              <li class="step">
+                <h3 class="step__title"><span class="step__num" aria-hidden="true">1</span><span data-i18n="table.step1.title">{{table.step1.title}}</span></h3>
+                <p data-i18n="table.step1.text">{{table.step1.text}}</p>
+              </li>
+              <li class="step">
+                <h3 class="step__title"><span class="step__num" aria-hidden="true">2</span><span data-i18n="table.step2.title">{{table.step2.title}}</span></h3>
+                <p data-i18n="table.step2.text">{{table.step2.text}}</p>
+              </li>
+              <li class="step">
+                <h3 class="step__title"><span class="step__num" aria-hidden="true">3</span><span data-i18n="table.step3.title">{{table.step3.title}}</span></h3>
+                <p data-i18n="table.step3.text">{{table.step3.text}}</p>
+              </li>
+              <li class="step">
+                <h3 class="step__title"><span class="step__num" aria-hidden="true">4</span><span data-i18n="table.step4.title">{{table.step4.title}}</span></h3>
+                <p data-i18n="table.step4.text">{{table.step4.text}}</p>
+              </li>
+            </ol>
+          </div>
+
+          <section class="risk" aria-labelledby="risk-title">
+            <h3 class="subhead" id="risk-title" data-i18n="risk.title">{{risk.title}}</h3>
+            <div class="risk__grid">
+              <article class="risk__item risk__item--miss">
+                <p class="risk__stamp" aria-hidden="true" data-i18n="risk.miss.stamp">{{risk.miss.stamp}}</p>
+                <h4 class="risk__title" data-i18n="risk.miss.title">{{risk.miss.title}}</h4>
+                <p data-i18n="risk.miss.text">{{risk.miss.text}}</p>
+              </article>
+              <figure class="risk__item">
+                <img
+                  class="risk__shot"
+                  src="/src/assets/media/frames/slam.jpg"
+                  width="736"
+                  height="324"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:risk.slam.alt}}"
+                  data-i18n-attr="alt:risk.slam.alt"
+                />
+                <figcaption>
+                  <h4 class="risk__title" data-i18n="risk.slam.title">{{risk.slam.title}}</h4>
+                  <p data-i18n="risk.slam.text">{{risk.slam.text}}</p>
+                </figcaption>
+              </figure>
+              <figure class="risk__item">
+                <img
+                  class="risk__shot"
+                  src="/src/assets/media/frames/dealer-anger.jpg"
+                  width="810"
+                  height="350"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:risk.anger.alt}}"
+                  data-i18n-attr="alt:risk.anger.alt"
+                />
+                <figcaption>
+                  <h4 class="risk__title" data-i18n="risk.anger.title">{{risk.anger.title}}</h4>
+                  <p data-i18n="risk.anger.text">{{risk.anger.text}}</p>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cup" aria-labelledby="cup-title">
+            <div class="cup__play">
+              <h3 class="subhead" id="cup-title" data-i18n="cup.title">{{cup.title}}</h3>
+              <p data-i18n="cup.text">{{cup.text}}</p>
+              <div class="tray" data-dice-tray>
+                <div class="tray__dice" role="group" aria-label="{{attr:cup.diceLabel}}" data-i18n-attr="aria-label:cup.diceLabel">
+                  <button class="die is-idle" type="button" data-die aria-pressed="false" disabled><img class="pixel" src="/src/assets/media/sprites/die3q_1.png" width="23" height="30" alt="" /></button>
+                  <button class="die is-idle" type="button" data-die aria-pressed="false" disabled><img class="pixel" src="/src/assets/media/sprites/die3q_2.png" width="23" height="30" alt="" /></button>
+                  <button class="die is-idle" type="button" data-die aria-pressed="false" disabled><img class="pixel" src="/src/assets/media/sprites/die3q_3.png" width="23" height="30" alt="" /></button>
+                  <button class="die is-idle" type="button" data-die aria-pressed="false" disabled><img class="pixel" src="/src/assets/media/sprites/die3q_4.png" width="23" height="30" alt="" /></button>
+                  <button class="die is-idle" type="button" data-die aria-pressed="false" disabled><img class="pixel" src="/src/assets/media/sprites/die3q_5.png" width="23" height="30" alt="" /></button>
+                </div>
+                <div class="tray__controls">
+                  <button class="btn btn--wood" type="button" data-roll data-i18n="cup.roll">{{cup.roll}}</button>
+                  <div class="tray__readout">
+                    <p class="tray__result" aria-live="polite" data-result data-i18n="cup.empty">{{cup.empty}}</p>
+                    <p class="tray__hint" data-hint data-i18n="cup.hint.start">{{cup.hint.start}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="combos">
+              <table class="combos__table">
+                <caption class="combos__caption" data-i18n="cup.tableTitle">{{cup.tableTitle}}</caption>
+                <tbody>
+                  <tr data-combo="high"><th scope="row" data-i18n="combo.high">{{combo.high}}</th><td><span class="tone-chips">5</span> × <span class="tone-mult">1</span></td></tr>
+                  <tr data-combo="pair"><th scope="row" data-i18n="combo.pair">{{combo.pair}}</th><td><span class="tone-chips">10</span> × <span class="tone-mult">2</span></td></tr>
+                  <tr data-combo="twoPair"><th scope="row" data-i18n="combo.twoPair">{{combo.twoPair}}</th><td><span class="tone-chips">15</span> × <span class="tone-mult">3</span></td></tr>
+                  <tr data-combo="three"><th scope="row" data-i18n="combo.three">{{combo.three}}</th><td><span class="tone-chips">20</span> × <span class="tone-mult">5</span></td></tr>
+                  <tr data-combo="straight"><th scope="row" data-i18n="combo.straight">{{combo.straight}}</th><td><span class="tone-chips">25</span> × <span class="tone-mult">8</span></td></tr>
+                  <tr data-combo="full"><th scope="row" data-i18n="combo.full">{{combo.full}}</th><td><span class="tone-chips">30</span> × <span class="tone-mult">9</span></td></tr>
+                  <tr data-combo="four"><th scope="row" data-i18n="combo.four">{{combo.four}}</th><td><span class="tone-chips">35</span> × <span class="tone-mult">13</span></td></tr>
+                  <tr data-combo="five"><th scope="row" data-i18n="combo.five">{{combo.five}}</th><td><span class="tone-chips">50</span> × <span class="tone-mult">21</span></td></tr>
+                </tbody>
+              </table>
+              <p class="combos__note" data-i18n="cup.tableNote">{{cup.tableNote}}</p>
+            </div>
+          </section>
+
+          <section class="run" aria-labelledby="run-title">
+            <h3 class="subhead" id="run-title" data-i18n="run.title">{{run.title}}</h3>
+            <ol class="run__track" role="list">
+              <li class="run__stop"><span class="run__plate" data-i18n="run.small">{{run.small}}</span></li>
+              <li class="run__stop"><span class="run__plate" data-i18n="run.big">{{run.big}}</span></li>
+              <li class="run__stop"><span class="run__plate run__plate--boss" data-i18n="run.boss">{{run.boss}}</span></li>
+              <li class="run__stop"><span class="run__plate run__plate--bar" data-i18n="run.bar">{{run.bar}}</span></li>
+            </ol>
+            <div class="run__text">
+              <p data-i18n="run.text">{{run.text}}</p>
+              <p class="run__lose" data-i18n="run.lose">{{run.lose}}</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- El tráiler y las capturas. -->
+      <section class="room" id="trailer" aria-labelledby="trailer-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="plate" id="trailer-title" data-i18n="trailer.title">{{trailer.title}}</h2>
+            <p class="lead" data-i18n="trailer.lead">{{trailer.lead}}</p>
+          </div>
+
+          <div class="trailer" data-trailer data-src="/media/pip-and-spin-trailer.mp4">
+            <button class="trailer__play" type="button" data-trailer-play>
+              <img class="trailer__poster" src="/src/assets/media/frames/key-art.jpg" width="1344" height="756" alt="" loading="lazy" decoding="async" />
+              <span class="trailer__label btn btn--crimson">
+                <span class="trailer__icon" aria-hidden="true">▸</span>
+                <span data-i18n="trailer.play">{{trailer.play}}</span>
+                <span class="trailer__time" data-i18n="trailer.duration">{{trailer.duration}}</span>
+              </span>
+            </button>
+          </div>
+
+          <ul class="gallery" role="list" aria-label="{{attr:trailer.galleryLabel}}" data-i18n-attr="aria-label:trailer.galleryLabel">
+            <li>
+              <figure class="shot">
+                <img src="/src/assets/media/frames/street.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
+                <figcaption data-i18n="gallery.street">{{gallery.street}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img src="/src/assets/media/frames/score.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
+                <figcaption data-i18n="gallery.score">{{gallery.score}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img src="/src/assets/media/frames/boss-tailor.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
+                <figcaption data-i18n="gallery.tailor">{{gallery.tailor}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img src="/src/assets/media/frames/boss-devil.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
+                <figcaption data-i18n="gallery.devil">{{gallery.devil}}</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Los crupieres. -->
+      <section class="room room--croupiers" id="croupiers" aria-labelledby="croupiers-title">
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <div>
+              <h2 class="plate" id="croupiers-title" data-i18n="croupiers.title">{{croupiers.title}}</h2>
+              <p class="lead" data-i18n="croupiers.lead">{{croupiers.lead}}</p>
+            </div>
+            <div class="blinds">
+              <figure class="blinds__one">
+                <img class="pixel" src="/src/assets/media/croupiers/small-blind.png" width="136" height="96" alt="" loading="lazy" />
+                <figcaption class="name-plate" data-i18n="croupiers.smallBlind">{{croupiers.smallBlind}}</figcaption>
+              </figure>
+              <figure class="blinds__one">
+                <img class="pixel" src="/src/assets/media/croupiers/big-blind.png" width="136" height="96" alt="" loading="lazy" />
+                <figcaption class="name-plate" data-i18n="croupiers.bigBlind">{{croupiers.bigBlind}}</figcaption>
+              </figure>
+              <p class="blinds__text" data-i18n="croupiers.blinds">{{croupiers.blinds}}</p>
+            </div>
+          </div>
+
+          <ul class="bosses" role="list">
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/blind-banker.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.banker.name">{{boss.banker.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.banker.rule">{{boss.banker.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/cardsharp.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.cardsharp.name">{{boss.cardsharp.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.cardsharp.rule">{{boss.cardsharp.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/black-widow.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.widow.name">{{boss.widow.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.widow.rule">{{boss.widow.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/lady-in-red.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.lady.name">{{boss.lady.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.lady.rule">{{boss.lady.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/brute.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.brute.name">{{boss.brute.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.brute.rule">{{boss.brute.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/teetotaler.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.teetotaler.name">{{boss.teetotaler.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.teetotaler.rule">{{boss.teetotaler.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/shell-man.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.shellman.name">{{boss.shellman.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.shellman.rule">{{boss.shellman.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/notary.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.notary.name">{{boss.notary.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.notary.rule">{{boss.notary.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/black-knight.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.knight.name">{{boss.knight.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.knight.rule">{{boss.knight.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/tailor.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.tailor.name">{{boss.tailor.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.tailor.rule">{{boss.tailor.rule}}</p>
+            </li>
+            <li class="boss boss--devil">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/devil.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.devil.name">{{boss.devil.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.devil.rule">{{boss.devil.rule}}</p>
+              <p class="boss__note"><span class="glyph" aria-hidden="true">&#xE006;</span> <span data-i18n="croupiers.endless">{{croupiers.endless}}</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- El bar, la trastienda y las mesas. -->
+      <section class="bar" id="bar" aria-labelledby="bar-title">
+        <div class="bar__backdrop" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="section-head section-head--split section-head--bar">
+            <div>
+              <h2 class="plate" id="bar-title" data-i18n="bar.title">{{bar.title}}</h2>
+              <p class="lead" data-i18n="bar.lead">{{bar.lead}}</p>
+            </div>
+            <figure class="bartender">
+              <img
+                class="pixel bartender__strip"
+                src="/src/assets/media/sprites/bartender.png"
+                width="143"
+                height="37"
+                loading="lazy"
+                alt="{{attr:bar.bartenderAlt}}"
+                data-i18n-attr="alt:bar.bartenderAlt"
+              />
+            </figure>
+          </div>
+
+          <div class="shelf">
+            <img
+              class="pixel shelf__upgrades"
+              src="/src/assets/media/sprites/upgrades.png"
+              width="250"
+              height="38"
+              loading="lazy"
+              alt="{{attr:bar.upgradesAlt}}"
+              data-i18n-attr="alt:bar.upgradesAlt"
+            />
+            <p class="shelf__count" data-i18n="bar.count">{{bar.count}}</p>
+          </div>
+
+          <ul class="families" role="list">
+            <li class="family family--levelups">
+              <h3 class="family__title"><span class="glyph" aria-hidden="true">&#xE009;</span> <span data-i18n="bar.levelups.title">{{bar.levelups.title}}</span></h3>
+              <p data-i18n="bar.levelups.text">{{bar.levelups.text}}</p>
+            </li>
+            <li class="family family--cocktails">
+              <h3 class="family__title"><span class="glyph" aria-hidden="true">&#xE004;</span> <span data-i18n="bar.cocktails.title">{{bar.cocktails.title}}</span></h3>
+              <p data-i18n="bar.cocktails.text">{{bar.cocktails.text}}</p>
+            </li>
+            <li class="family family--consumables">
+              <h3 class="family__title"><span class="glyph" aria-hidden="true">&#xE00A;</span> <span data-i18n="bar.consumables.title">{{bar.consumables.title}}</span></h3>
+              <p data-i18n="bar.consumables.text">{{bar.consumables.text}}</p>
+            </li>
+          </ul>
+
+          <section class="tables" aria-labelledby="tables-title">
+            <h3 class="subhead" id="tables-title" data-i18n="tables.title">{{tables.title}}</h3>
+            <p class="tables__lead" data-i18n="tables.lead">{{tables.lead}}</p>
+            <ul class="tables__list" role="list">
+              <li class="table-mode">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/house.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.house.name">{{tables.house.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.house.rule">{{tables.house.rule}}</p>
+              </li>
+              <li class="table-mode">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/open-bar.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.openBar.name">{{tables.openBar.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.openBar.rule">{{tables.openBar.rule}}</p>
+              </li>
+              <li class="table-mode">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/high-roller.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.highRoller.name">{{tables.highRoller.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.highRoller.rule">{{tables.highRoller.rule}}</p>
+              </li>
+              <li class="table-mode">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/old-cup.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.oldCup.name">{{tables.oldCup.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.oldCup.rule">{{tables.oldCup.rule}}</p>
+              </li>
+              <li class="table-mode">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/marked-table.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.marked.name">{{tables.marked.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.marked.rule">{{tables.marked.rule}}</p>
+              </li>
+              <li class="table-mode">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/poker-table.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.poker.name">{{tables.poker.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.poker.rule">{{tables.poker.rule}}</p>
+              </li>
+              <li class="table-mode table-mode--hardcore">
+                <img class="pixel table-mode__art" src="/src/assets/media/tables/hardcore.png" width="54" height="48" alt="" loading="lazy" />
+                <h4 class="table-mode__name" data-i18n="tables.hardcore.name">{{tables.hardcore.name}}</h4>
+                <p class="table-mode__rule" data-i18n="tables.hardcore.rule">{{tables.hardcore.rule}}</p>
+              </li>
+            </ul>
+          </section>
+
+          <ul class="extras" role="list" aria-label="{{attr:extras.label}}" data-i18n-attr="aria-label:extras.label">
+            <li><span class="glyph tone-brass" aria-hidden="true">&#xE000;</span> <span data-i18n="extras.practice">{{extras.practice}}</span></li>
+            <li><span class="glyph tone-brass" aria-hidden="true">&#xE007;</span> <span data-i18n="extras.shelf">{{extras.shelf}}</span></li>
+            <li><span class="glyph tone-brass" aria-hidden="true">&#xE003;</span> <span data-i18n="extras.profiles">{{extras.profiles}}</span></li>
+            <li><span class="glyph tone-brass" aria-hidden="true">&#xE002;</span> <span data-i18n="extras.languages">{{extras.languages}}</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- El pacto: estado, pruebas, Steam y contacto. -->
+      <section class="pact" id="pact" aria-labelledby="pact-title">
+        <div class="wrap">
+          <article class="contract">
+            <h2 class="contract__title" id="pact-title" data-i18n="pact.title">{{pact.title}}</h2>
+            <p class="contract__lines" data-i18n="pact.lines">{{pact.lines}}</p>
+
+            <dl class="contract__facts">
+              <div class="contract__fact">
+                <dt data-i18n="pact.statusLabel">{{pact.statusLabel}}</dt>
+                <dd data-i18n="pact.status">{{pact.status}}</dd>
+              </div>
+              <div class="contract__fact">
+                <dt data-i18n="pact.steamLabel">{{pact.steamLabel}}</dt>
+                <dd data-i18n="pact.steam">{{pact.steam}}</dd>
+              </div>
+            </dl>
+
+            <p class="contract__text" data-i18n="pact.text">{{pact.text}}</p>
+
+            <div class="contract__actions">
+              <a class="btn btn--crimson" href="https://discord.gg/wcUTYjm62" data-link="discord" target="_blank" rel="noopener" data-i18n="pact.cta.discord">{{pact.cta.discord}}</a>
+              <a class="btn btn--wood" href="https://discord.gg/wcUTYjm62" data-link="playtest" target="_blank" rel="noopener" data-i18n="pact.cta.playtest">{{pact.cta.playtest}}</a>
+              <a class="btn btn--steam" data-link="steam" aria-disabled="true" data-i18n="pact.cta.steamSoon">{{pact.cta.steamSoon}}</a>
+            </div>
+
+            <p class="contract__contact" data-contact data-i18n="pact.contact">{{pact.contact}}</p>
+            <p class="contract__contact" data-contact-email-row hidden>
+              <span data-i18n="pact.contactEmail">{{pact.contactEmail}}</span> <span data-contact-email></span>
+            </p>
+
+            <p class="contract__signature">
+              <span data-i18n="pact.signatureLabel">{{pact.signatureLabel}}</span>
+              <span class="contract__soul" data-i18n="pact.signature">{{pact.signature}}</span>
+            </p>
+            <span class="contract__seal" aria-hidden="true"></span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <img class="site-footer__studio" src="/src/assets/media/sprites/tundra-games.png" width="240" height="240" loading="lazy" alt="{{attr:footer.studioAlt}}" data-i18n-attr="alt:footer.studioAlt" />
+        <div class="site-footer__text">
+          <p class="site-footer__by" data-i18n="footer.studio">{{footer.studio}}</p>
+          <p data-i18n="footer.note">{{footer.note}}</p>
+          <p class="site-footer__copy">© 2026 Tundra Games</p>
+        </div>
+        <a class="site-footer__top" href="#top" data-i18n="footer.top">{{footer.top}}</a>
+      </div>
+    </footer>
+  </body>
+</html>
