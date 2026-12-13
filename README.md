@@ -2,6 +2,8 @@
 
 Web oficial de **Pip & Spin**, el roguelike táctico de dados y ruleta en pixel art de Tundra Games.
 
+Publicada en **https://imjuank.dev/LandingPipAndSpin/** (GitHub Pages).
+
 La página es un paseo por el propio juego: se entra por la **calle** (la fachada del bar con su lluvia, el logo animado y la pizarra de caballete del menú), se aprende a jugar en la **mesa** (tapete, marcador Fichas × Mult, riesgo y un cubilete que se puede probar), se pasa al **salón** (tráiler, capturas y crupieres), al **bar y la trastienda** (camarero, mejoras y mesas) y se termina firmando el **Pacto de la casa** (estado del juego, pruebas, Steam y contacto).
 
 ## Requisitos
@@ -13,23 +15,30 @@ La página es un paseo por el propio juego: se entra por la **calle** (la fachad
 
 ```sh
 npm install
-npm run dev        # servidor de desarrollo en http://localhost:5173
+npm run dev        # servidor de desarrollo en http://localhost:5173/LandingPipAndSpin/
 ```
 
 ## Compilar y previsualizar
 
 ```sh
 npm run build      # comprueba los tipos y genera dist/
-npm run preview    # sirve dist/ en http://localhost:4173
+npm run preview    # sirve dist/ en http://localhost:4173/LandingPipAndSpin/
 ```
 
-`dist/` es una web estática: se puede subir tal cual a cualquier alojamiento (Netlify, Vercel, GitHub Pages, un bucket…).
+`dist/` es una web estática, preparada para servirse bajo `/LandingPipAndSpin/`.
+
+## Publicación
+
+Cada *push* a `main` publica la web en GitHub Pages con GitHub Actions (`.github/workflows/deploy.yml`): instala las dependencias con `npm ci`, compila con `npm run build` y despliega `dist/`. También se puede lanzar a mano desde la pestaña **Actions** (*Publicar en GitHub Pages ▸ Run workflow*). En los ajustes del repositorio, **Pages ▸ Source** debe estar en **GitHub Actions**.
+
+La dirección de la web está en `SITE_URL`, al principio de `vite.config.ts`. De ella salen la ruta base de todos los archivos y las direcciones completas que usan las redes al compartir (la imagen y el enlace). Para publicar en otro sitio (otro dominio o la raíz de uno), basta con cambiar esa línea.
 
 ## Estructura
 
 ```
 index.html                 La página, con marcadores {{clave}} que se rellenan en inglés al compilar
-vite.config.ts             Configuración de Vite y el plugin que inyecta los textos en inglés
+vite.config.ts             Dirección de la web publicada, configuración de Vite y el plugin que inyecta los textos en inglés
+.github/workflows/deploy.yml  Publicación en GitHub Pages con cada push a main
 public/                    Ficheros que se sirven tal cual: favicon, robots.txt, imagen para redes, tráiler
 src/
   main.ts                  Punto de entrada: estilos, fuentes y arranque de cada parte

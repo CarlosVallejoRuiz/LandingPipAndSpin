@@ -3,6 +3,13 @@ import { en } from './src/i18n/locales/en.ts';
 import { escapeHtml, plainText, renderRich } from './src/i18n/markup.ts';
 
 /**
+ * Dónde se publica la web: GitHub Pages del repositorio, que sirve el dominio de la cuenta. De aquí salen la ruta base
+ * de todos los archivos (/LandingPipAndSpin/) y las direcciones completas que piden las redes (imagen y enlace al
+ * compartir). Para publicarla en otro sitio basta con cambiar esta línea.
+ */
+const SITE_URL = 'https://imjuank.dev/LandingPipAndSpin/';
+
+/**
  * Escribe el inglés dentro de index.html al servir y al compilar, así la página llega ya en su idioma
  * por defecto (sin parpadeo y legible para buscadores y redes):
  *   {{clave}}       → el texto con sus marcas de color, como HTML seguro.
@@ -33,8 +40,20 @@ function i18nHtml(): Plugin {
   };
 }
 
+/** Escribe %SITE_URL% en index.html: las redes solo entienden direcciones completas. */
+function siteUrlHtml(): Plugin {
+  return {
+    name: 'pip-and-spin-site-url',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => html.replaceAll('%SITE_URL%', SITE_URL),
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [i18nHtml()],
+  base: new URL(SITE_URL).pathname,
+  plugins: [siteUrlHtml(), i18nHtml()],
   build: {
     target: 'es2022',
     assetsInlineLimit: 2048,

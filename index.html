@@ -12,7 +12,9 @@
     <meta property="og:site_name" content="Pip & Spin" />
     <meta property="og:title" content="{{attr:meta.title}}" />
     <meta property="og:description" content="{{attr:meta.description}}" />
-    <meta property="og:image" content="/og-image.jpg" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -269,7 +271,7 @@
             <p class="lead" data-i18n="trailer.lead">{{trailer.lead}}</p>
           </div>
 
-          <div class="trailer" data-trailer data-src="/media/pip-and-spin-trailer.mp4">
+          <div class="trailer" data-trailer data-src="media/pip-and-spin-trailer.mp4">
             <button class="trailer__play" type="button" data-trailer-play>
               <img class="trailer__poster" src="/src/assets/media/frames/key-art.jpg" width="1344" height="756" alt="" loading="lazy" decoding="async" />
               <span class="trailer__label btn btn--crimson">

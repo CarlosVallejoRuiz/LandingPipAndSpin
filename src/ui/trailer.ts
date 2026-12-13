@@ -10,7 +10,7 @@ export function initTrailer(root: HTMLElement): void {
   button.addEventListener('click', () => {
     const video = document.createElement('video');
     video.className = 'trailer__video';
-    video.src = source;
+    video.src = import.meta.env.BASE_URL + source; // desde la raíz de la web publicada (/LandingPipAndSpin/)
     video.controls = true;
     video.autoplay = true;
     video.playsInline = true;
