@@ -12,7 +12,9 @@
     "font": "node scripts/font/build-font.mjs",
     "font:extract": "node scripts/font/extract-glyphs.mjs",
     "media": "sh scripts/media/prepare-media.sh",
-    "media:croupiers": "sh scripts/media/capture-croupiers.sh"
+    "media:shots": "sh scripts/media/prepare-shots.sh",
+    "media:croupiers": "sh scripts/media/capture-croupiers.sh",
+    "media:tables": "sh scripts/media/capture-tables.sh"
   },
   "engines": {
     "node": ">=20.19"

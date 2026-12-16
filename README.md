@@ -4,12 +4,12 @@ Web oficial de **Pip & Spin**, el roguelike táctico de dados y ruleta en pixel 
 
 Publicada en **https://imjuank.dev/LandingPipAndSpin/** (GitHub Pages).
 
-La página es un paseo por el propio juego: se entra por la **calle** (la fachada del bar con su lluvia, el logo animado y la pizarra de caballete del menú), se aprende a jugar en la **mesa** (tapete, marcador Fichas × Mult, riesgo y un cubilete que se puede probar), se pasa al **salón** (tráiler, capturas y crupieres), al **bar y la trastienda** (camarero, mejoras y mesas) y se termina firmando el **Pacto de la casa** (estado del juego, pruebas, Steam y contacto).
+La página es un paseo por el propio juego: se entra por la **calle** (la fachada del bar con su lluvia, el logo animado y la pizarra de caballete del menú), se aprende a jugar en la **mesa** (tapete, marcador Fichas × Mult, riesgo y un cubilete que se puede probar), se pasa al **salón** (tráiler, capturas y crupieres), al **reto del día** (el cartel de la calle, su folleto y el periódico «ÚLTIMA HORA»), al **bar y la trastienda** (barman, mejoras y mesas) y se termina firmando el **Pacto de la casa** (estado del juego, pruebas, Steam y contacto).
 
 ## Requisitos
 
 - Node.js 20.19 o superior (o 22.12+).
-- Solo para regenerar los medios: `ffmpeg` y una copia del repositorio del juego junto a esta carpeta (`../PipAndSpin`). Para los retratos de los crupieres, además, macOS y Unity 6000.3.29f1.
+- Solo para regenerar los medios: `ffmpeg` y una copia del repositorio del juego junto a esta carpeta (`../PipAndSpin`). Para los retratos de los crupieres y las pantallas de partida, además, macOS y Unity 6000.3.29f1.
 
 ## Arrancar en local
 
@@ -62,6 +62,7 @@ src/
     flags.ts               Banderas en píxeles (las mismas del menú del juego)
     dice-tray.ts           El cubilete: tirar, guardar dados, re-tirar y ver la jugada
     trailer.ts             El tráiler solo se descarga al pulsar
+    shots.ts               Cada captura del juego, en el idioma de la página
     links.ts               Aplica config.ts a los botones
     motion.ts              Preferencia de movimiento reducido
   styles/
@@ -71,12 +72,16 @@ src/
     sections.css           Cada tramo de la página
   assets/
     fonts/backroom.woff    La fuente en píxeles del juego
-    media/                 Sprites, crupieres, mesas y fotogramas del tráiler
+    media/                 Sprites, crupieres, mesas, portada del tráiler y capturas
+      shots/<idioma>/      Las capturas del juego en cada idioma (en, es, it, de, fr), con los mismos nombres
 scripts/
   font/                    Extracción y compilación de la fuente Backroom
   media/prepare-media.sh   Preparación de imágenes y vídeo desde el repositorio del juego
   media/capture-croupiers.sh  Retratos de los crupieres sentados a la mesa del juego (Unity, en un clon temporal)
   media/croupiers/         La prueba de Unity que sienta a cada crupier y guarda su retrato
+  media/prepare-shots.sh   Capturas del juego (menús, jefes, trastienda, reto del día) y el barman, desde Screenshots/
+  media/capture-tables.sh  Pantallas de partida en los cinco idiomas (Unity, en un clon temporal)
+  media/tables/            La prueba de Unity que juega una mano en cada mesa y la fotografía
 ```
 
 ## Idiomas
@@ -110,16 +115,21 @@ Todo lo visual sale del repositorio del juego, que solo se lee:
 
 - **Arte horneado** (`Assets/_Project/Art/Generated/Sandbox`): la calle del menú, el letrero, la pizarra, la barra del bar y los dados, copiados a 1× y ampliados en la web por factores enteros con `image-rendering: pixelated`.
 - **Logo animado**: `src/title-logo/` traslada a TypeScript `TitleLogoRaster.cs` y `TitleLogoMotion.cs` (el letrero del menú), con la misma aritmética de coma flotante de 32 bits, los mismos hashes y el mismo redondeo, así que cada fotograma sale igual que en el juego. El fotograma en reposo coincide píxel a píxel con `title_sign.png`, que se mantiene en la página como imagen accesible y para quien navega sin JavaScript.
-- **Crupieres**: capturados en la propia mesa del juego, tal y como se ven ahora (bajo la lámpara del garito, con la barra y el barman detrás). `npm run media:croupiers` abre en Unity, en modo batch, un clon temporal del proyecto (con otro nombre de producto, así no toca partidas, opciones ni ranking), sienta a cada uno de los trece sin marcador ni rótulos, elige el fotograma más representativo (sin parpadeos) y guarda el retrato a 1× (136×96). En el repositorio del juego no se escribe nada y el clon se borra al acabar.
-- **Mesas y mejoras** (`docs/media`), **camarero** (`promo-refs`): devueltos a 1×.
-- **Fotogramas** del tráiler (`PresentacionVideo`), con la interfaz en inglés, y el **anuncio** como portada del vídeo.
+- **Crupieres**: capturados en la propia mesa del juego, tal y como se ven ahora (bajo la lámpara del garito, con la barra y el barman detrás). `npm run media:croupiers` abre en Unity, en modo batch, un clon temporal del proyecto (con otro nombre de producto, así no toca partidas, opciones ni ranking), sienta a cada uno de los dieciséis (las dos ciegas, los trece jefes de la mesa y El Diablo; el jefe secreto se queda fuera) sin marcador ni rótulos, elige el fotograma más representativo (sin parpadeos) y guarda el retrato a 1× (136×96). En el repositorio del juego no se escribe nada y el clon se borra al acabar.
+- **Capturas** (`Screenshots/v<fecha>`, la más reciente): el menú de la calle, «Elige mesa», El Magnate y El Diablo en su mesa, la trastienda, el periódico «ÚLTIMA HORA» de tres retos, el folleto del cartel y el resultado, en los cinco idiomas. `npm run media:shots` las recorta y las guarda en JPEG en `src/assets/media/shots/<idioma>/`, y devuelve a 1× diez posturas del **barman** de cerca para su rutina tras la barra (`sprites/barman.png`, 72×80 cada una).
+- **Pantallas de partida**: las capturas del juego solo sacan la mesa en español, así que `npm run media:tables` juega, en un clon temporal del proyecto como el de los crupieres, una mano de La casa (dados, apuestas, el plano detalle del golpe y el crupier cabreado), la mesa de póker y la Hardcore en cada idioma, y deja sus recortes junto a las demás capturas.
+- La página sale con las capturas en inglés y `src/ui/shots.ts` cambia cada `<img data-shot>` a la de su idioma al elegir bandera: las de los demás idiomas solo se descargan si alguien los elige.
+- **Mesas y mejoras** (`docs/media`): devueltas a 1×.
+- El **anuncio** (`PresentacionVideo`) como portada del tráiler y como imagen para redes.
 - **Fuente Backroom**: generada a partir de los mapas de bits de `BackroomFont.cs`, con los iconos del juego en el área privada (U+E000–U+E00B). Se usa a tamaños de 10 en 10 px para que cada píxel caiga entero.
 
 Para regenerarlos:
 
 ```sh
 npm run media                  # imágenes y vídeo (lee ../PipAndSpin o la ruta que se indique)
+npm run media:shots            # capturas del juego y barman (lee la carpeta más reciente de ../PipAndSpin/Screenshots)
 npm run media:croupiers        # retratos de los crupieres desde la mesa del juego (Unity)
+npm run media:tables           # pantallas de partida en los cinco idiomas (Unity)
 npm run font:extract           # BackroomFont.cs -> scripts/font/backroom-glyphs.json
 npm run font                   # backroom-glyphs.json -> src/assets/fonts/backroom.woff
 ```
@@ -130,5 +140,6 @@ El texto corrido usa Alegreya, servida desde el propio paquete (`@fontsource-var
 
 - Foco visible en todo lo interactivo, enlace para saltar al contenido y estructura de encabezados en orden.
 - Los dados del cubilete son botones con estado (`aria-pressed`) y la jugada se anuncia en una región viva.
-- Con «reducir movimiento» activado no hay lluvia, relámpagos ni dados rodando, el logo se queda quieto en su fotograma de reposo y el desplazamiento es instantáneo.
+- Cada captura del juego lleva un texto alternativo que describe lo que muestra en el idioma de la página.
+- Con «reducir movimiento» activado no hay lluvia, relámpagos, dados rodando ni rutina del barman, el logo se queda quieto en su fotograma de reposo y el desplazamiento es instantáneo.
 - La portada cabe entera en la primera pantalla (escritorio, portátil y móvil, en vertical y en apaisado) sin perder la escala entera del pixel art.

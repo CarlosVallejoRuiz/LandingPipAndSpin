@@ -16,10 +16,11 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 /// <summary>
-/// Retratos de la web: sienta a cada crupier en la mesa del juego (las dos ciegas y los once jefes), sin marcador,
-/// monedero, bocadillo ni rótulo, y guarda su retrato a 1× (136×96 px de arte: la lámpara, el crupier y la barra con
-/// el barman detrás) en PORTRAIT_OUT/&lt;nombre&gt;.png. Se lanza solo desde scripts/media/capture-croupiers.sh, en un
-/// clon temporal del proyecto: nunca en el de verdad.
+/// Retratos de la web: sienta a cada crupier en la mesa del juego (las dos ciegas, los trece jefes de la mesa y El
+/// Diablo: <see cref="BossRoster.AllIds"/>, sin El Bóxer, que es secreto), sin marcador, monedero, bocadillo ni rótulo,
+/// y guarda su retrato a 1× (136×96 px de arte: la lámpara, el crupier y la barra con el barman detrás) en
+/// PORTRAIT_OUT/&lt;nombre&gt;.png. Se lanza solo desde scripts/media/capture-croupiers.sh, en un clon temporal del
+/// proyecto: nunca en el de verdad.
 /// </summary>
 public class PortraitCapture
 {

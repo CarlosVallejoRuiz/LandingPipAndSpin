@@ -231,6 +231,7 @@
   font-family: var(--font-pixel);
   font-size: var(--px-text-s);
   line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
   -webkit-font-smoothing: none;
 }
@@ -243,14 +244,24 @@
   color: var(--brass-light);
 }
 
-@media (min-width: 64em) {
+/* Los seis enlaces, cada uno en una línea, caben en los cinco idiomas desde 75em (el francés, el más largo, pide unos
+   1165 px con 1rem entre enlaces); por debajo, la pizarra del principio hace de índice. */
+@media (min-width: 75em) {
   .site-header__brand {
     margin-left: 1rem;
+    white-space: nowrap;
   }
 
   .site-header__nav {
     display: flex;
+    gap: 1rem;
     margin-left: auto;
+  }
+}
+
+@media (min-width: 80em) {
+  .site-header__nav {
+    gap: 1.5rem;
   }
 }
 

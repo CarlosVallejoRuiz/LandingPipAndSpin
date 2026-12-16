@@ -1,5 +1,6 @@
 #!/bin/sh
-# Retratos de los trece crupieres tal y como se ven ahora en la mesa del juego.
+# Retratos de los dieciséis crupieres (las dos ciegas, los trece jefes de la mesa y El Diablo) tal y como se ven ahora
+# en la mesa del juego. El Bóxer, el jefe secreto, se queda fuera: la web no lo desvela.
 #
 # Hace un clon temporal del proyecto del juego (con otro productName, para no tocar partidas, opciones ni ranking),
 # lo abre en Unity en modo batch y sienta a cada crupier en la mesa sin marcador ni rótulos
@@ -48,8 +49,8 @@ if ! grep -q 'failed="0"' "$WORK/results.xml" 2>/dev/null; then
 fi
 
 count=$(ls "$WORK/portraits" | wc -l | tr -d ' ')
-if [ "$count" -ne 13 ]; then
-  echo "Se esperaban 13 retratos y salieron $count." >&2
+if [ "$count" -ne 16 ]; then
+  echo "Se esperaban 16 retratos y salieron $count." >&2
   exit 1
 fi
 

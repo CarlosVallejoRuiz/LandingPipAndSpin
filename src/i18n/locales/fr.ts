@@ -16,6 +16,7 @@ export const fr: Messages = {
   'nav.table': 'Comment jouer',
   'nav.trailer': 'Bande-annonce',
   'nav.croupiers': 'Croupiers',
+  'nav.daily': 'Défi du jour',
   'nav.bar': 'Le bar',
   'nav.pact': 'Playtest',
 
@@ -34,7 +35,7 @@ export const fr: Messages = {
   'hero.hint.steamSoon': 'Page bientôt',
   'hero.hint.steam': 'Ajouter à ta liste',
   'hero.hint.table': 'Une main, pas à pas',
-  'hero.hint.croupiers': 'Onze boss',
+  'hero.hint.croupiers': 'Quatorze boss',
   'hero.hint.bar': '56 améliorations',
   'hero.hint.playtest': 'macOS et Windows',
   'hero.hint.discord': 'Prends place',
@@ -47,17 +48,17 @@ export const fr: Messages = {
   'board.mult': 'MULT',
   'board.hand': 'MAIN',
   'table.shotAlt':
-    'Une main en cours : cinq dés sur le tapis, des jetons sur le tableau des mises, la roulette et le croupier qui attend près du tableau des scores.',
+    'Une main à La Maison contre la Petite blinde : cinq dés sur le tapis, des jetons sur le rouge, la deuxième douzaine et le 17, la roulette et le tableau des scores qui attend le lancer.',
   'table.stepsLabel': 'Une main, étape par étape',
   'table.step1.title': 'Lance',
   'table.step1.text':
-    'Clique sur le gobelet (ou appuie sur Z) pour lancer cinq dés. Garde ceux qui te plaisent et relance le reste : tu as deux relances par main.',
+    'Clique sur le gobelet (ou appuie sur Q) pour lancer cinq dés. Garde ceux qui te plaisent et relance le reste : tu as deux relances par main.',
   'table.step2.title': 'Mise',
   'table.step2.text':
     'Place tes six jetons sur le tapis : pleins, rouge ou noir, pair ou impair, manque ou passe, et douzaines. Plus c’est risqué, plus chaque jeton rapporte : un plein gagnant rend [c]576 Jetons[/], une douzaine [c]36[/] et une chance simple [c]6[/].',
   'table.step3.title': 'Tourne',
   'table.step3.text':
-    'Clique sur la roulette (ou appuie sur Espace). « Rien ne va plus… » Un gros plan suit la bille de case en case jusqu’à ce qu’elle s’arrête.',
+    'Clique sur la roulette (ou appuie sur W). « Rien ne va plus… » Un gros plan suit la bille de case en case jusqu’à ce qu’elle s’arrête.',
   'table.step4.title': 'Compte',
   'table.step4.text':
     'Les mises gagnantes apportent les [c]Jetons[/]. La combinaison des dés fixe la base, du Dé haut [c]5[/] × [m]1[/] au Quintuplé [c]50[/] × [m]21[/], et les dés assortis à tes mises gagnantes ajoutent du [m]Mult[/]. Viennent ensuite le numéro porte-bonheur, le zéro de la maison, tes cocktails et la règle du boss.',
@@ -69,12 +70,14 @@ export const fr: Messages = {
     'Si aucune mise ne gagne, la maison coupe le [m]Mult[/] de la main en deux. Et tes jetons couvrent au plus 28 des 37 numéros : il reste toujours de la place pour la malchance.',
   'risk.slam.title': 'Frappe la table',
   'risk.slam.text':
-    'Quand la bille entre dans la dernière ligne droite, le temps ralentit et Espace frappe la table : la bille saute de 1 à 3 cases, mais chaque jeton a 1 chance sur 6 de tomber.',
-  'risk.slam.alt': 'Gros plan sur la bille : elle file vers le 3 et le message dit « Espace : coup ! »',
+    'Quand la bille entre dans la dernière ligne droite, le temps ralentit et E frappe la table : la bille saute de 1 à 3 cases, mais chaque jeton a 1 chance sur 6 de tomber.',
+  'risk.slam.alt':
+    'Gros plan sur la bille : elle va tomber sur le 36 et le message dit « 36 ? · E : coup ! », sous l’œil du croupier.',
   'risk.anger.title': 'Le croupier est rancunier',
   'risk.anger.text':
     'Chaque coup met le croupier en colère, et chaque point de colère coupe ton [m]Mult[/] en deux jusqu’à ce que ça lui passe, à raison d’un point par blinde passée. Un verre au comptoir aide.',
-  'risk.anger.alt': 'Le croupier, en colère, prévient : « Refais ça et tu verras. Mult ×0,5. »',
+  'risk.anger.alt':
+    'Le croupier, en colère et avec une marque ×0,5 au-dessus de la tête, prévient : « Encore une et tu vas voir. Mult ×0,5. »',
 
   'cup.title': 'Secoue le gobelet',
   'cup.text':
@@ -119,14 +122,29 @@ export const fr: Messages = {
   'trailer.posterAlt':
     'Visuel de Pip & Spin : les croupiers autour de la table, avec le logo dans un tourbillon de feu.',
   'trailer.galleryLabel': 'Captures',
-  'gallery.street': 'Le menu : la façade du bar par une nuit de pluie.',
-  'gallery.score': 'Une main énorme : le tableau des scores prend feu.',
-  'gallery.tailor': 'Boss : Le Tailleur resserre ton tapis.',
-  'gallery.devil': 'Boss : Le Diable, seulement en mode infini.',
+  'gallery.street':
+    'Le menu : le bar par une nuit de pluie, avec l’affiche du défi du jour près de la porte.',
+  'gallery.streetAlt':
+    'Le menu de la rue : une façade en briques sous la pluie, l’enseigne Pip & Spin en flammes, l’ardoise avec les options et l’affiche du défi à côté de l’enseigne BAR.',
+  'gallery.pickTable': 'Choisis ta table : sept tables, chacune avec ses dés et ses jetons.',
+  'gallery.pickTableAlt':
+    'L’écran « Choisis ta table » : La Maison choisie, cinq tables verrouillées tant que tu n’as pas battu la précédente, la Hardcore toujours ouverte et un aperçu de ses dés ivoire et de ses jetons cyan.',
+  'gallery.poker': 'La table de poker : des dés à douze faces, de l’A au K.',
+  'gallery.pokerAlt':
+    'Une main à la table de poker : des dés qui montrent 9, 7, 7, J et J, des jetons sur le tapis et le croupier devant le comptoir.',
+  'gallery.hardcore': 'Hardcore : pleins seuls, avec 11 jetons par main.',
+  'gallery.hardcoreAlt':
+    'Une main à la Hardcore : des jetons répartis sur des numéros seuls et le zéro, et un avertissement indiquant que cette table n’accepte que les pleins.',
+  'gallery.tycoon': 'Boss : Le Magnat. Pas de piège : sa blinde exige juste plus.',
+  'gallery.tycoonAlt':
+    'Le Magnat à la table, chapeau de cow-boy et cravate-lacet, dit « Pas de piège. On paie juste plus. » L’objectif du tour est de 3120.',
+  'gallery.devil': 'Boss : Le Diable, seulement en mode infini.',
+  'gallery.devilAlt':
+    'Le Diable à la table, rouge et cornu, dit « Que des numéros. Je double tes jetons. » L’objectif est de 18 480 et les mises extérieures sont barrées.',
 
   'croupiers.title': 'Les croupiers',
   'croupiers.lead':
-    'Chaque rival s’assoit en face de toi avec son buste, ses mains, son aura, ses répliques et sa voix sans paroles. Dix boss aux règles pensées pour qu’aucune stratégie ne marche contre tous, et un onzième réservé au mode infini. Leur ordre sort de la graine de la partie, comme d’un sac : aucun ne revient avant que tous soient passés.',
+    'Chaque rival s’assoit en face de toi avec son buste, ses mains, son aura, ses répliques et sa voix sans paroles. Treize boss aux règles pensées pour qu’aucune stratégie ne marche contre tous, et un quatorzième réservé au mode infini. Leur ordre sort de la graine de la partie, comme d’un sac : aucun ne revient avant que tous soient passés.',
   'croupiers.blinds':
     'Avant chaque boss, les blindes : l’arnaqueur à la visière verte, puis le même, promu au fedora et au cigare.',
   'croupiers.smallBlind': 'Petite blinde',
@@ -158,13 +176,59 @@ export const fr: Messages = {
     'L’inverse de la Dame : noir avec un gain, ton [m]Mult[/] passe à ×1,5. Rouge, ×0,5.',
   'boss.tailor.name': 'Le Tailleur',
   'boss.tailor.rule': 'Il baisse le [c]plafond de couverture[/] de 10 numéros, jamais sous 18.',
+  'boss.fortune.name': 'La Voyante',
+  'boss.fortune.rule':
+    'La combinaison de la main d’avant ne donne ni [m]Mult[/] ni niveau. La première main est libre.',
+  'boss.automaton.name': 'L’Automate',
+  'boss.automaton.rule':
+    'Quand il s’assoit, il bannit ta combinaison la plus jouée : ni [m]Mult[/] ni niveau.',
+  'boss.tycoon.name': 'Le Magnat',
+  'boss.tycoon.rule': 'Il n’interdit rien. Sa blinde exige juste [b]35 %[/] de plus.',
   'boss.devil.name': 'Le Diable',
   'boss.devil.rule': 'Pleins seuls, mais il double tes jetons à chaque main ([c]×2[/]).',
+
+  'daily.title': 'Un nouveau défi chaque jour',
+  'daily.lead':
+    'L’affiche près de la porte du bar annonce le [b]Défi du jour[/] : un seul tour avec un départ fixé, le même pour tout le monde ce jour-là. Lis le prospectus et, avant de t’asseoir, la une de [b]DERNIÈRE HEURE[/] t’en donne les conditions.',
+  'daily.paper': 'La une du jour : Le Bonneteur, et 7000 à atteindre en 8 mains.',
+  'daily.paperAlt':
+    'Le journal DERNIÈRE HEURE du 16 décembre 2026, titré « Frettes et ruses ! » : les améliorations de départ, la règle du Bonneteur, l’objectif de 7000 en 8 mains (le moins de mains gagne), l’essai 1 sur 3 et le bouton « À la table ».',
+  'daily.factsLabel': 'Comment marche le défi du jour',
+  'daily.fact.cycle':
+    '[b]31 défis[/] sur un cycle de 31 jours, remélangés à chaque cycle. Chacun est un seul tour à La Maison, à la table de poker ou à la Hardcore, avec ses améliorations, ses poches, son argent et la colère du croupier déjà fixés.',
+  'daily.fact.rules':
+    'Certains amènent un boss dès la première main ; d’autres, des règles dures comme [m]Tapis étroit[/], [m]Gobelet usé[/], [m]Service court[/] ou [m]La maison relance[/]. L’objectif est prévu pour 5 à 11 mains.',
+  'daily.fact.attempts':
+    '[b]Trois essais officiels[/] par profil et par jour, un par languette de l’affiche. Abandonner compte comme un échec ; après le troisième, tu peux continuer à jouer, hors concours.',
+  'daily.fact.marks':
+    'Chaque jour se joue sur un score : le moins de mains, la main la plus haute, le plus d’argent, le moins de relances ou le moins de jetons. Le classement reste sur ton ordinateur.',
+  'daily.fact.code':
+    'Chaque défi a son code, comme [b]R-2026-12-16[/] : tape-le dans le panneau de la graine pour jouer un jour passé.',
+  'daily.moreLabel': 'Plus sur le défi du jour',
+  'daily.flyer':
+    'Le prospectus de l’affiche : l’offre du jour, tes trois essais et les meilleurs scores sur cet ordinateur.',
+  'daily.flyerAlt':
+    'Le prospectus « Offre du jour ! » du 16 décembre 2026 : Frettes et ruses, avec le croquis du Bonneteur, trois cases d’essais, les scores du jour sur cet ordinateur et le bouton « Jouer défi 1/3 ».',
+  'daily.tycoon': 'Un autre jour, un autre boss : au ranch du Magnat, le plus d’argent gagne.',
+  'daily.tycoonAlt':
+    'La une de DERNIÈRE HEURE du 15 décembre 2026, titrée « Le ranch ! » : la blinde du Magnat exige 35 % de plus et l’objectif est de 8100 en 8 mains ; le plus d’argent gagne.',
+  'daily.hardcore': 'À la Hardcore : tout sur un numéro, et la main la plus haute gagne.',
+  'daily.hardcoreAlt':
+    'La une de DERNIÈRE HEURE du 21 novembre 2026, titrée « Tout sur un numéro ! » : départ avec Absinthe et Pisco sour, objectif 65 000 en 8 mains ; la main la plus haute gagne.',
+  'daily.result': 'Défi réussi : ton score, ton rang sur cet ordinateur et les essais qu’il te reste.',
+  'daily.resultAlt':
+    'Le panneau « Défi réussi ! » : Frettes et ruses, un score de 5 mains, ton record du jour, rang 1 sur 3 ici, 2 essais restants et les boutons « Rejouer (2/3) » et « Au menu ».',
 
   'bar.title': 'Le bar et la réserve',
   'bar.lead':
     'Après chaque blinde passée, la table t’emmène toute seule au bar. Tu encaisses [b]$3, $4 ou $5[/] selon la blinde, [b]$1[/] par main restante et [b]$1[/] d’intérêt tous les $5 que tu gardes. Ensuite, tu achètes, rebattes les offres, revends ou offres un verre au croupier pour calmer sa colère.',
-  'bar.bartenderAlt': 'Le barman : au repos, en secouant le shaker, en servant et en saluant.',
+  'bar.bartenderAlt':
+    'Le barman derrière le comptoir : il se repose, se penche, astique un verre, secoue le shaker, verse, lève le pouce et salue.',
+  'bar.shopAlt':
+    'La réserve : le barman sert un verre et dit « Comme d’hab ? Tranquille, ici je te couvre. » Sur le comptoir, les offres avec leurs prix ; à droite, la fiche du Verre d’anis (+1 Mult de base à chaque main) et les boutons pour acheter, remélanger et continuer.',
+  'bar.barman.title': 'Le barman',
+  'bar.barman.text':
+    'Il te salue, secoue, sert et essuie le comptoir, et de derrière il te glisse des indices sur ce qui t’attend : il est de ton côté, même s’il ne le dit jamais. Après un boss, tu peux aussi offrir des shots au croupier, [b]$3[/] l’un. Il en tient trois. Le quatrième… tu verras.',
   'bar.upgradesAlt': 'Quelques améliorations de la réserve : montées de niveau, cocktails et consommables.',
   'bar.count': '56 améliorations en trois familles, chacune avec son icône et sa couleur.',
   'bar.levelups.title': 'Montées de niveau',
@@ -197,8 +261,13 @@ export const fr: Messages = {
 
   'extras.label': 'Et aussi',
   'extras.practice': 'Une partie guidée en 19 étapes qui ne se bloque jamais.',
-  'extras.shelf': 'Une étagère coulissante avec 14 succès et 11 trophées de boss.',
+  'extras.shelf':
+    'Une étagère coulissante avec 16 succès, 14 trophées de boss, un platine et quelques secrets.',
   'extras.profiles': 'Trois profils, chacun avec sa partie, ses tables et ses âmes perdues.',
+  'extras.seeds':
+    'Des graines à partager : copie le code depuis le menu pause et défie qui tu veux sur la même partie.',
+  'extras.controls':
+    'Q lance les dés, W la roulette et E frappe ; tu peux les changer dans Options ▸ Commandes.',
   'extras.languages': 'Cinq langues, à changer en direct avec les drapeaux du menu.',
 
   'pact.title': 'PACTE DE LA MAISON',

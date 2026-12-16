@@ -12,12 +12,14 @@ import { initHeader } from './ui/header';
 import { initHeroScene } from './ui/hero-scene';
 import { initLanguagePicker } from './ui/language-picker';
 import { applyLinks } from './ui/links';
+import { initShots } from './ui/shots';
 import { initTitleSign } from './ui/title-sign';
 import { initTrailer } from './ui/trailer';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
 
 applyLinks();
+initShots();
 // Siempre en inglés al entrar: ni se recuerda el último idioma ni se adivina el del navegador.
 setLang(DEFAULT_LANG);
 

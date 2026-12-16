@@ -15,6 +15,7 @@ export const en = {
   'nav.table': 'How it plays',
   'nav.trailer': 'Trailer',
   'nav.croupiers': 'Croupiers',
+  'nav.daily': 'Daily',
   'nav.bar': 'The bar',
   'nav.pact': 'Playtest',
 
@@ -34,7 +35,7 @@ export const en = {
   'hero.hint.steamSoon': 'Page coming soon',
   'hero.hint.steam': 'Add to wishlist',
   'hero.hint.table': 'How a hand goes',
-  'hero.hint.croupiers': 'Eleven bosses',
+  'hero.hint.croupiers': 'Fourteen bosses',
   'hero.hint.bar': '56 upgrades',
   'hero.hint.playtest': 'macOS and Windows',
   'hero.hint.discord': 'Join the table',
@@ -47,17 +48,17 @@ export const en = {
   'board.mult': 'MULT',
   'board.hand': 'HAND',
   'table.shotAlt':
-    'A hand in progress: five dice on the felt, chips on the betting board, the roulette wheel, and the croupier waiting by the scoreboard.',
+    'A hand at The House against the Small Blind: five dice on the felt, chips on red, the second dozen and the 17, the roulette wheel, and the scoreboard waiting for the spin.',
   'table.stepsLabel': 'A hand, step by step',
   'table.step1.title': 'Roll',
   'table.step1.text':
-    'Click the cup (or press Z) to throw five dice. Keep the ones you like and re-roll the rest: you get two re-rolls per hand.',
+    'Click the cup (or press Q) to throw five dice. Keep the ones you like and re-roll the rest: you get two re-rolls per hand.',
   'table.step2.title': 'Bet',
   'table.step2.text':
     'Place your six chips on the felt: singles, red or black, even or odd, low or high, and dozens. Riskier bets pay more per chip: a winning single returns [c]576 Chips[/], a dozen [c]36[/] and an even-money bet [c]6[/].',
   'table.step3.title': 'Spin',
   'table.step3.text':
-    'Click the wheel (or press Space). “No more bets…” A close-up follows the ball from pocket to pocket until it settles.',
+    'Click the wheel (or press W). “No more bets…” A close-up follows the ball from pocket to pocket until it settles.',
   'table.step4.title': 'Score',
   'table.step4.text':
     'Winning bets bring the [c]Chips[/]. Your dice combo sets the base, from High Die [c]5[/] × [m]1[/] to Five of a Kind [c]50[/] × [m]21[/], and dice that match your winning bets add [m]Mult[/]. Then come the lucky number, the house zero, your cocktails and the boss rule.',
@@ -69,12 +70,14 @@ export const en = {
     'If none of your bets wins, the house halves the hand’s [m]Mult[/]. And your chips can cover 28 of the 37 numbers at most, so there is always room for bad luck.',
   'risk.slam.title': 'Slam the table',
   'risk.slam.text':
-    'When the ball enters the final stretch, time slows down and Space slams the table: the ball jumps 1 to 3 pockets, but each chip has a 1 in 6 chance of falling off.',
-  'risk.slam.alt': 'Ball close-up: the ball is heading for 3 and the prompt reads “Space: slam!”',
+    'When the ball enters the final stretch, time slows down and E slams the table: the ball jumps 1 to 3 pockets, but each chip has a 1 in 6 chance of falling off.',
+  'risk.slam.alt':
+    'Ball close-up: the ball is about to drop into 36 and the prompt reads “36? · E: slam!”, while the croupier watches.',
   'risk.anger.title': 'The croupier holds a grudge',
   'risk.anger.text':
     'Every slam angers the croupier, and each point of anger halves your [m]Mult[/] until it wears off, one point per blind cleared. A drink at the bar helps.',
-  'risk.anger.alt': 'The angry croupier warns: “Do that again and see. Mult ×0.5.”',
+  'risk.anger.alt':
+    'The angry croupier, with a ×0.5 mark over his head, warns: “Do that again and see. Mult ×0.5.”',
 
   'cup.title': 'Shake the cup',
   'cup.text':
@@ -119,14 +122,28 @@ export const en = {
   'trailer.posterAlt':
     'Pip & Spin key art: the croupiers around the table, with the logo inside a swirl of fire.',
   'trailer.galleryLabel': 'Screenshots',
-  'gallery.street': 'The menu: the bar’s facade on a rainy night.',
-  'gallery.score': 'A big hand: the scoreboard catches fire.',
-  'gallery.tailor': 'Boss: The Tailor takes in your felt.',
+  'gallery.street': 'The menu: the bar on a rainy night, with the daily challenge poster by the door.',
+  'gallery.streetAlt':
+    'The street menu: a brick facade in the rain, the Pip & Spin sign in flames, the chalkboard with the options and the daily poster next to the BAR sign.',
+  'gallery.pickTable': 'Pick a table: seven tables, each with its own dice and chips.',
+  'gallery.pickTableAlt':
+    'The Pick a table screen: The House chosen, five tables locked until you beat the previous one, Hardcore always open, and a preview of the ivory dice and cyan chips.',
+  'gallery.poker': 'The Poker Table: twelve-sided dice, from A to K.',
+  'gallery.pokerAlt':
+    'A hand at the Poker Table: dice showing 9, 7, 7, J and J, chips on the felt and the croupier in front of the bar.',
+  'gallery.hardcore': 'Hardcore: singles only, with 11 chips per hand.',
+  'gallery.hardcoreAlt':
+    'A Hardcore hand: chips spread over single numbers and the zero, and a tooltip warning that this table only takes singles.',
+  'gallery.tycoon': 'Boss: The Tycoon. No tricks: his blind just asks for more.',
+  'gallery.tycoonAlt':
+    'The Tycoon at the table, in a cowboy hat and bolo tie, says “No tricks here. You just pay more.” The round target is 3120.',
   'gallery.devil': 'Boss: The Devil, only in endless mode.',
+  'gallery.devilAlt':
+    'The Devil at the table, red and horned, says “Numbers only. I double your chips.” The target is 18,480 and the outside bets are crossed out.',
 
   'croupiers.title': 'The croupiers',
   'croupiers.lead':
-    'Every rival sits across the table with their own bust, hands, aura, lines and wordless voice. Ten bosses with rules built so that no single strategy beats them all, and an eleventh saved for endless mode. Their order comes from the run’s seed, like drawing from a bag: none repeats until all have appeared.',
+    'Every rival sits across the table with their own bust, hands, aura, lines and wordless voice. Thirteen bosses with rules built so that no single strategy beats them all, and a fourteenth saved for endless mode. Their order comes from the run’s seed, like drawing from a bag: none repeats until all have appeared.',
   'croupiers.blinds':
     'Before each boss, the blinds: the hustler with the green visor, then the same man, promoted to fedora and cigar.',
   'croupiers.smallBlind': 'Small Blind',
@@ -158,13 +175,58 @@ export const en = {
     'The Lady’s opposite: black with any hit puts your [m]Mult[/] at ×1.5. Red, ×0.5.',
   'boss.tailor.name': 'The Tailor',
   'boss.tailor.rule': 'He lowers the [c]coverage cap[/] by 10 numbers, never below 18.',
+  'boss.fortune.name': 'The Fortune Teller',
+  'boss.fortune.rule':
+    'Your previous hand’s combo gives neither its [m]Mult[/] nor its level. The first hand is free.',
+  'boss.automaton.name': 'The Automaton',
+  'boss.automaton.rule':
+    'When he sits down, he bans your most-played combo: it gives no [m]Mult[/] and no level.',
+  'boss.tycoon.name': 'The Tycoon',
+  'boss.tycoon.rule': 'He forbids nothing. His blind simply asks for [b]35%[/] more.',
   'boss.devil.name': 'The Devil',
   'boss.devil.rule': 'Singles only, but he doubles your chips every hand ([c]×2[/]).',
+
+  'daily.title': 'A new challenge every day',
+  'daily.lead':
+    'The poster by the bar door announces the [b]Daily[/]: a single round with a set start, the same for everyone that day. Read the flyer and, before you sit down, the [b]STOP PRESS[/] front page sets out the terms.',
+  'daily.paper': 'Today’s front page: The Shell Man, and 7000 to reach in 8 hands.',
+  'daily.paperAlt':
+    'The STOP PRESS newspaper for December 16, 2026, headlined “Frets and tricks!”: the starting upgrades, The Shell Man’s rule, the goal of 7000 in 8 hands with fewest hands winning, attempt 1 of 3 and the “To the table” button.',
+  'daily.factsLabel': 'How the daily works',
+  'daily.fact.cycle':
+    '[b]31 challenges[/] on a 31-day cycle, shuffled again each cycle. Each one is a single round at The House, the Poker Table or Hardcore, with its own upgrades, pockets, money and croupier’s anger from the start.',
+  'daily.fact.rules':
+    'Some bring a boss from the first hand; others, hard rules like [m]Narrow felt[/], [m]Worn cup[/], [m]Short shift[/] or [m]The house raises[/]. The target is set for 5 to 11 hands.',
+  'daily.fact.attempts':
+    '[b]Three official attempts[/] per profile and day, one per strip on the poster. Giving up counts as a loss; after the third you can keep playing, unranked.',
+  'daily.fact.marks':
+    'Each day is decided on one mark: fewest hands, highest hand, most money, fewest re-rolls or fewest chips. The ranking stays on your computer.',
+  'daily.fact.code':
+    'Every daily has its own code, like [b]R-2026-12-16[/]: type it in the Seed panel to play a past day.',
+  'daily.moreLabel': 'More from the daily',
+  'daily.flyer': 'The poster’s flyer: today’s deal, your three attempts and the best marks on this computer.',
+  'daily.flyerAlt':
+    'The “Today’s deal!” flyer for December 16, 2026: Frets and tricks, with The Shell Man’s sketch, three attempt boxes, today’s marks on this computer and the “Play daily 1/3” button.',
+  'daily.tycoon': 'Another day, another boss: at The Tycoon’s ranch, most money wins.',
+  'daily.tycoonAlt':
+    'The STOP PRESS front page for December 15, 2026, headlined “The ranch!”: The Tycoon’s blind asks 35% more, and the goal is 8100 in 8 hands, with most money winning.',
+  'daily.hardcore': 'At Hardcore: all on one number, and the highest hand wins.',
+  'daily.hardcoreAlt':
+    'The STOP PRESS front page for November 21, 2026, headlined “All on one number!”: start with Absinthe and a Pisco sour and reach 65,000 in 8 hands; the highest hand wins.',
+  'daily.result': 'Daily cleared: your mark, your rank on this computer and the attempts you have left.',
+  'daily.resultAlt':
+    'The “Daily cleared!” panel: Frets and tricks, a mark of 5 hands, your best today, rank 1 of 3 on this computer, 2 attempts left today, and the “Again (2/3)” and “To menu” buttons.',
 
   'bar.title': 'The bar and the back room',
   'bar.lead':
     'After every blind cleared, the table takes you to the bar on its own. You cash in [b]$3, $4 or $5[/] depending on the blind, [b]$1[/] per hand left over and [b]$1[/] of interest for every $5 you keep. Then you buy, shuffle the offers, sell, or treat the croupier to a drink to cool his anger.',
-  'bar.bartenderAlt': 'The bartender: resting, shaking a cocktail, serving and waving.',
+  'bar.bartenderAlt':
+    'The barman behind the bar: he rests, leans in, polishes a glass, shakes a cocktail, pours, gives a thumbs-up and waves.',
+  'bar.shopAlt':
+    'The Back Room: the barman pours a drink and says “The usual? Relax, I’ve got you covered here.” On the bar, the offers with their prices; on the right, the Anise Glass card (+1 base Mult each hand) and the Buy, Reroll and Onward buttons.',
+  'bar.barman.title': 'The barman',
+  'bar.barman.text':
+    'He greets you, shakes, serves and wipes the bar, and from behind it he drops hints about what’s coming: he’s on your side, though he never says so. After a boss you can also buy the croupier shots, [b]$3[/] each. He can hold three. The fourth… you’ll see.',
   'bar.upgradesAlt': 'Some upgrades from the back room: level-ups, cocktails and consumables.',
   'bar.count': '56 upgrades in three families, each with its own icon and colour.',
   'bar.levelups.title': 'Level-ups',
@@ -197,8 +259,10 @@ export const en = {
 
   'extras.label': 'Also in the game',
   'extras.practice': 'A 19-step guided practice that never gets stuck.',
-  'extras.shelf': 'A sliding shelf with 14 achievements and 11 boss trophies.',
+  'extras.shelf': 'A sliding shelf with 16 achievements, 14 boss trophies, a platinum and a few secrets.',
   'extras.profiles': 'Three profiles, each with its own run, tables and lost souls.',
+  'extras.seeds': 'Shareable seeds: copy the code from the pause menu and challenge someone to the same run.',
+  'extras.controls': 'Q rolls, W spins and E slams; you can rebind them in Options ▸ Controls.',
   'extras.languages': 'Five languages, switchable live from the menu flags.',
 
   'pact.title': 'THE HOUSE PACT',

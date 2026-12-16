@@ -55,6 +55,7 @@
           <a href="#table" data-i18n="nav.table">{{nav.table}}</a>
           <a href="#trailer" data-i18n="nav.trailer">{{nav.trailer}}</a>
           <a href="#croupiers" data-i18n="nav.croupiers">{{nav.croupiers}}</a>
+          <a href="#daily" data-i18n="nav.daily">{{nav.daily}}</a>
           <a href="#bar" data-i18n="nav.bar">{{nav.bar}}</a>
           <a class="site-header__cta" href="#pact" data-i18n="nav.pact">{{nav.pact}}</a>
         </nav>
@@ -129,18 +130,19 @@
               <div class="annotated__frame">
                 <img
                   class="annotated__shot"
-                  src="/src/assets/media/frames/table.jpg"
+                  src="/src/assets/media/shots/en/table.jpg"
                   width="1152"
                   height="648"
                   loading="lazy"
                   decoding="async"
                   alt="{{attr:table.shotAlt}}"
                   data-i18n-attr="alt:table.shotAlt"
+                  data-shot="table"
                 />
-                <span class="pin" style="--x: 61%; --y: 47%" aria-hidden="true">1</span>
-                <span class="pin" style="--x: 72%; --y: 80%" aria-hidden="true">2</span>
-                <span class="pin" style="--x: 22%; --y: 58%" aria-hidden="true">3</span>
-                <span class="pin" style="--x: 83%; --y: 17%" aria-hidden="true">4</span>
+                <span class="pin" style="--x: 63.5%; --y: 50%" aria-hidden="true">1</span>
+                <span class="pin" style="--x: 47%; --y: 72%" aria-hidden="true">2</span>
+                <span class="pin" style="--x: 21.5%; --y: 55%" aria-hidden="true">3</span>
+                <span class="pin" style="--x: 84%; --y: 18.5%" aria-hidden="true">4</span>
               </div>
             </figure>
 
@@ -175,13 +177,14 @@
               <figure class="risk__item">
                 <img
                   class="risk__shot"
-                  src="/src/assets/media/frames/slam.jpg"
-                  width="736"
-                  height="324"
+                  src="/src/assets/media/shots/en/slam.jpg"
+                  width="848"
+                  height="352"
                   loading="lazy"
                   decoding="async"
                   alt="{{attr:risk.slam.alt}}"
                   data-i18n-attr="alt:risk.slam.alt"
+                  data-shot="slam"
                 />
                 <figcaption>
                   <h4 class="risk__title" data-i18n="risk.slam.title">{{risk.slam.title}}</h4>
@@ -191,13 +194,14 @@
               <figure class="risk__item">
                 <img
                   class="risk__shot"
-                  src="/src/assets/media/frames/dealer-anger.jpg"
-                  width="810"
-                  height="350"
+                  src="/src/assets/media/shots/en/anger.jpg"
+                  width="848"
+                  height="352"
                   loading="lazy"
                   decoding="async"
                   alt="{{attr:risk.anger.alt}}"
                   data-i18n-attr="alt:risk.anger.alt"
+                  data-shot="anger"
                 />
                 <figcaption>
                   <h4 class="risk__title" data-i18n="risk.anger.title">{{risk.anger.title}}</h4>
@@ -285,25 +289,91 @@
           <ul class="gallery" role="list" aria-label="{{attr:trailer.galleryLabel}}" data-i18n-attr="aria-label:trailer.galleryLabel">
             <li>
               <figure class="shot">
-                <img src="/src/assets/media/frames/street.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
+                <img
+                  src="/src/assets/media/shots/en/street.jpg"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:gallery.streetAlt}}"
+                  data-i18n-attr="alt:gallery.streetAlt"
+                  data-shot="street"
+                />
                 <figcaption data-i18n="gallery.street">{{gallery.street}}</figcaption>
               </figure>
             </li>
             <li>
               <figure class="shot">
-                <img src="/src/assets/media/frames/score.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
-                <figcaption data-i18n="gallery.score">{{gallery.score}}</figcaption>
+                <img
+                  src="/src/assets/media/shots/en/pick-table.jpg"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:gallery.pickTableAlt}}"
+                  data-i18n-attr="alt:gallery.pickTableAlt"
+                  data-shot="pick-table"
+                />
+                <figcaption data-i18n="gallery.pickTable">{{gallery.pickTable}}</figcaption>
               </figure>
             </li>
             <li>
               <figure class="shot">
-                <img src="/src/assets/media/frames/boss-tailor.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
-                <figcaption data-i18n="gallery.tailor">{{gallery.tailor}}</figcaption>
+                <img
+                  src="/src/assets/media/shots/en/poker.jpg"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:gallery.pokerAlt}}"
+                  data-i18n-attr="alt:gallery.pokerAlt"
+                  data-shot="poker"
+                />
+                <figcaption data-i18n="gallery.poker">{{gallery.poker}}</figcaption>
               </figure>
             </li>
             <li>
               <figure class="shot">
-                <img src="/src/assets/media/frames/boss-devil.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="" />
+                <img
+                  src="/src/assets/media/shots/en/hardcore.jpg"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:gallery.hardcoreAlt}}"
+                  data-i18n-attr="alt:gallery.hardcoreAlt"
+                  data-shot="hardcore"
+                />
+                <figcaption data-i18n="gallery.hardcore">{{gallery.hardcore}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img
+                  src="/src/assets/media/shots/en/tycoon.jpg"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:gallery.tycoonAlt}}"
+                  data-i18n-attr="alt:gallery.tycoonAlt"
+                  data-shot="tycoon"
+                />
+                <figcaption data-i18n="gallery.tycoon">{{gallery.tycoon}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img
+                  src="/src/assets/media/shots/en/devil.jpg"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:gallery.devilAlt}}"
+                  data-i18n-attr="alt:gallery.devilAlt"
+                  data-shot="devil"
+                />
                 <figcaption data-i18n="gallery.devil">{{gallery.devil}}</figcaption>
               </figure>
             </li>
@@ -383,11 +453,122 @@
               <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.tailor.name">{{boss.tailor.name}}</span></h3>
               <p class="boss__rule" data-i18n="boss.tailor.rule">{{boss.tailor.rule}}</p>
             </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/fortune-teller.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.fortune.name">{{boss.fortune.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.fortune.rule">{{boss.fortune.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/automaton.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.automaton.name">{{boss.automaton.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.automaton.rule">{{boss.automaton.rule}}</p>
+            </li>
+            <li class="boss">
+              <img class="pixel boss__portrait" src="/src/assets/media/croupiers/magnate.png" width="136" height="96" alt="" loading="lazy" />
+              <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.tycoon.name">{{boss.tycoon.name}}</span></h3>
+              <p class="boss__rule" data-i18n="boss.tycoon.rule">{{boss.tycoon.rule}}</p>
+            </li>
             <li class="boss boss--devil">
               <img class="pixel boss__portrait" src="/src/assets/media/croupiers/devil.png" width="136" height="96" alt="" loading="lazy" />
               <h3 class="name-plate name-plate--boss"><span class="name-plate__role" data-i18n="croupiers.boss">{{croupiers.boss}}</span> <span data-i18n="boss.devil.name">{{boss.devil.name}}</span></h3>
               <p class="boss__rule" data-i18n="boss.devil.rule">{{boss.devil.rule}}</p>
               <p class="boss__note"><span class="glyph" aria-hidden="true">&#xE006;</span> <span data-i18n="croupiers.endless">{{croupiers.endless}}</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- El reto del día: el cartel de la calle, su folleto y el periódico «ÚLTIMA HORA». -->
+      <section class="daily" id="daily" aria-labelledby="daily-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="plate" id="daily-title" data-i18n="daily.title">{{daily.title}}</h2>
+            <p class="lead" data-i18n="daily.lead">{{daily.lead}}</p>
+          </div>
+
+          <div class="daily__front">
+            <figure class="shot daily__paper">
+              <img
+                src="/src/assets/media/shots/en/paper.jpg"
+                width="1000"
+                height="712"
+                loading="lazy"
+                decoding="async"
+                alt="{{attr:daily.paperAlt}}"
+                data-i18n-attr="alt:daily.paperAlt"
+                data-shot="paper"
+              />
+              <figcaption data-i18n="daily.paper">{{daily.paper}}</figcaption>
+            </figure>
+            <ul class="daily__facts" role="list" aria-label="{{attr:daily.factsLabel}}" data-i18n-attr="aria-label:daily.factsLabel">
+              <li><span class="glyph tone-brass" aria-hidden="true">&#xE007;</span> <span data-i18n="daily.fact.cycle">{{daily.fact.cycle}}</span></li>
+              <li><span class="glyph tone-brass" aria-hidden="true">&#xE003;</span> <span data-i18n="daily.fact.rules">{{daily.fact.rules}}</span></li>
+              <li><span class="glyph tone-brass" aria-hidden="true">&#xE00B;</span> <span data-i18n="daily.fact.attempts">{{daily.fact.attempts}}</span></li>
+              <li><span class="glyph tone-brass" aria-hidden="true">&#xE009;</span> <span data-i18n="daily.fact.marks">{{daily.fact.marks}}</span></li>
+              <li><span class="glyph tone-brass" aria-hidden="true">&#xE00A;</span> <span data-i18n="daily.fact.code">{{daily.fact.code}}</span></li>
+            </ul>
+          </div>
+
+          <ul class="daily__more" role="list" aria-label="{{attr:daily.moreLabel}}" data-i18n-attr="aria-label:daily.moreLabel">
+            <li>
+              <figure class="shot">
+                <img
+                  src="/src/assets/media/shots/en/flyer.jpg"
+                  width="1000"
+                  height="712"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:daily.flyerAlt}}"
+                  data-i18n-attr="alt:daily.flyerAlt"
+                  data-shot="flyer"
+                />
+                <figcaption data-i18n="daily.flyer">{{daily.flyer}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img
+                  src="/src/assets/media/shots/en/paper-tycoon.jpg"
+                  width="1000"
+                  height="712"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:daily.tycoonAlt}}"
+                  data-i18n-attr="alt:daily.tycoonAlt"
+                  data-shot="paper-tycoon"
+                />
+                <figcaption data-i18n="daily.tycoon">{{daily.tycoon}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img
+                  src="/src/assets/media/shots/en/paper-hardcore.jpg"
+                  width="1000"
+                  height="712"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:daily.hardcoreAlt}}"
+                  data-i18n-attr="alt:daily.hardcoreAlt"
+                  data-shot="paper-hardcore"
+                />
+                <figcaption data-i18n="daily.hardcore">{{daily.hardcore}}</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="shot">
+                <img
+                  src="/src/assets/media/shots/en/daily-result.jpg"
+                  width="1000"
+                  height="712"
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{attr:daily.resultAlt}}"
+                  data-i18n-attr="alt:daily.resultAlt"
+                  data-shot="daily-result"
+                />
+                <figcaption data-i18n="daily.result">{{daily.result}}</figcaption>
+              </figure>
             </li>
           </ul>
         </div>
@@ -403,16 +584,37 @@
               <p class="lead" data-i18n="bar.lead">{{bar.lead}}</p>
             </div>
             <figure class="bartender">
+              <div class="bartender__frame">
+                <img
+                  class="pixel bartender__strip"
+                  src="/src/assets/media/sprites/barman.png"
+                  width="720"
+                  height="80"
+                  loading="lazy"
+                  alt="{{attr:bar.bartenderAlt}}"
+                  data-i18n-attr="alt:bar.bartenderAlt"
+                />
+              </div>
+            </figure>
+          </div>
+
+          <div class="backroom">
+            <figure class="shot backroom__shot">
               <img
-                class="pixel bartender__strip"
-                src="/src/assets/media/sprites/bartender.png"
-                width="143"
-                height="37"
+                src="/src/assets/media/shots/en/shop.jpg"
+                width="1152"
+                height="648"
                 loading="lazy"
-                alt="{{attr:bar.bartenderAlt}}"
-                data-i18n-attr="alt:bar.bartenderAlt"
+                decoding="async"
+                alt="{{attr:bar.shopAlt}}"
+                data-i18n-attr="alt:bar.shopAlt"
+                data-shot="shop"
               />
             </figure>
+            <div class="backroom__text">
+              <h3 class="subhead" data-i18n="bar.barman.title">{{bar.barman.title}}</h3>
+              <p data-i18n="bar.barman.text">{{bar.barman.text}}</p>
+            </div>
           </div>
 
           <div class="shelf">
@@ -489,6 +691,8 @@
             <li><span class="glyph tone-brass" aria-hidden="true">&#xE000;</span> <span data-i18n="extras.practice">{{extras.practice}}</span></li>
             <li><span class="glyph tone-brass" aria-hidden="true">&#xE007;</span> <span data-i18n="extras.shelf">{{extras.shelf}}</span></li>
             <li><span class="glyph tone-brass" aria-hidden="true">&#xE003;</span> <span data-i18n="extras.profiles">{{extras.profiles}}</span></li>
+            <li><span class="glyph tone-brass" aria-hidden="true">&#xE00A;</span> <span data-i18n="extras.seeds">{{extras.seeds}}</span></li>
+            <li><span class="glyph tone-brass" aria-hidden="true">&#xE005;</span> <span data-i18n="extras.controls">{{extras.controls}}</span></li>
             <li><span class="glyph tone-brass" aria-hidden="true">&#xE002;</span> <span data-i18n="extras.languages">{{extras.languages}}</span></li>
           </ul>
         </div>

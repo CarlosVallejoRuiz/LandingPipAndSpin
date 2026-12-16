@@ -680,7 +680,7 @@
 
 @media (min-width: 72em) {
   .gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -751,6 +751,7 @@
 
 .boss .name-plate {
   justify-self: start;
+  text-wrap: balance;
   margin-top: calc(var(--px) * -8);
   margin-left: calc(var(--px) * 4);
   position: relative;
@@ -770,6 +771,65 @@
 
 .boss--devil .boss__portrait {
   box-shadow: 0 0 0 var(--px) var(--crimson);
+}
+
+/* ═════════ El reto del día ═════════ */
+
+.daily {
+  padding-block: var(--section-space);
+  background: var(--dither-smoke) 0 0 / calc(var(--px) * 4) repeat, var(--ink);
+  border-top: calc(var(--px) * 2) solid var(--crimson-dark);
+  image-rendering: pixelated;
+}
+
+.daily .lead {
+  max-width: 46rem;
+}
+
+.daily__front {
+  display: grid;
+  gap: 2rem 2.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 60em) {
+  .daily__front {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+/* Lo que hay que saber, como el panel del resultado del juego: vino oscuro con marco de latón. */
+.daily__facts {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--dither-ember) 0 0 / calc(var(--px) * 4) repeat, #1d0710;
+  border: var(--px) solid var(--brass);
+  box-shadow: 0 0 0 var(--px) var(--ink), inset 0 0 0 var(--px) var(--brass-dark);
+}
+
+.daily__facts li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  text-wrap: pretty;
+}
+
+.daily__facts li + li {
+  padding-top: 1rem;
+  border-top: var(--px) dashed var(--brass-dark);
+}
+
+.daily__more {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40em) {
+  .daily__more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ═════════ El bar y la trastienda ═════════ */
@@ -806,15 +866,124 @@
   align-items: center;
 }
 
+/* El barman tras la barra: una tira de diez posturas (72×80 cada una) que se ve de una en una, a 2× o 3×. Su rutina: reposo,
+   sacar brillo a un vaso, agitar la coctelera, servir, el pulgar arriba, apoyarse en la barra y saludar. */
+.bartender__frame {
+  width: calc(72px * 2);
+  height: calc(80px * 2);
+  overflow: hidden;
+}
+
 .bartender__strip {
-  width: calc(143px * 2);
+  width: calc(720px * 2);
   max-width: none;
+  height: auto;
+  animation: barman-routine 12s step-end infinite;
 }
 
 @media (min-width: 60em) {
-  .bartender__strip {
-    width: calc(143px * 3);
+  .bartender__frame {
+    width: calc(72px * 3);
+    height: calc(80px * 3);
   }
+
+  .bartender__strip {
+    width: calc(720px * 3);
+  }
+}
+
+@keyframes barman-routine {
+  0% {
+    transform: translateX(0%);
+  }
+  10% {
+    transform: translateX(-20%);
+  }
+  13.33% {
+    transform: translateX(-30%);
+  }
+  16.67% {
+    transform: translateX(-20%);
+  }
+  20% {
+    transform: translateX(-30%);
+  }
+  23.33% {
+    transform: translateX(-20%);
+  }
+  26.67% {
+    transform: translateX(-30%);
+  }
+  30% {
+    transform: translateX(0%);
+  }
+  33.33% {
+    transform: translateX(-40%);
+  }
+  36.67% {
+    transform: translateX(-50%);
+  }
+  40% {
+    transform: translateX(-40%);
+  }
+  43.33% {
+    transform: translateX(-50%);
+  }
+  46.67% {
+    transform: translateX(-40%);
+  }
+  50% {
+    transform: translateX(-50%);
+  }
+  53.33% {
+    transform: translateX(-60%);
+  }
+  63.33% {
+    transform: translateX(-70%);
+  }
+  70% {
+    transform: translateX(0%);
+  }
+  76.67% {
+    transform: translateX(-10%);
+  }
+  86.67% {
+    transform: translateX(-80%);
+  }
+  90% {
+    transform: translateX(-90%);
+  }
+  93.33% {
+    transform: translateX(-80%);
+  }
+  96.67% {
+    transform: translateX(-90%);
+  }
+  100% {
+    transform: translateX(-90%);
+  }
+}
+
+/* La trastienda, con el barman de cerca y lo que hace por ti. */
+.backroom {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 56em) {
+  .backroom {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.backroom__shot img {
+  box-shadow: 0 0 0 var(--px) var(--wood-light);
+}
+
+.backroom__text p {
+  text-wrap: pretty;
 }
 
 .shelf {
@@ -1161,7 +1330,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .die.is-rolling img,
-  .hero__flash.is-striking {
+  .hero__flash.is-striking,
+  .bartender__strip {
     animation: none;
   }
 
